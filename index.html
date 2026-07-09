@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Fake News Detection</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📰 AI Fake News Detection</h1>
+
+    <p class="subtitle">
+        Detect whether a news article is <b>Real</b> or <b>Fake</b> using Artificial Intelligence and Machine Learning.
+    </p>
+
+    <form action="/predict" method="POST" enctype="multipart/form-data">
+
+        <label>News Title</label>
+
+        <input
+            type="text"
+            name="title"
+            placeholder="Enter News Title"
+            value="{{ title if title else '' }}">
+
+        <label>News Content</label>
+
+        <textarea
+            name="content"
+            rows="10"
+            placeholder="Paste the complete news article here...">{{ content if content else '' }}</textarea>
+
+        <hr>
+
+        <h3>OR Upload a News File</h3>
+
+        <input
+            type="file"
+            name="newsfile"
+            accept=".txt,.pdf">
+
+        <br><br>
+
+        <button type="submit">
+            🔍 Predict News
+        </button>
+
+    </form>
+
+    {% if prediction %}
+
+    <div class="result">
+
+        <h2>{{ prediction }}</h2>
+
+    </div>
+
+    {% endif %}
+
+    <footer>
+
+        <p>
+            AI Fake News Detection System | Developed using Python, Flask & Machine Learning
+        </p>
+
+    </footer>
+
+</div>
+
+</body>
+
+</html>
