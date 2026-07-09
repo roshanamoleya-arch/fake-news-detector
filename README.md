@@ -28,5 +28,6 @@ How to Run
 6. Enter a news article and click Predict to see the result.
 
 Author
+
 Roshana Anandakumar
 BCA (Generative AI)
